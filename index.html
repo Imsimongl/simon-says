@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simón Says | Salesforce Intelligence Hub</title>
+<style>
+:root{--ink:#17243a;--muted:#60718a;--paper:#f5f7fb;--line:#e1e7f0;--blue:#2456d7;--nav:#121e35;--white:#fff;--teal:#07987f;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #6c99ff;outline-offset:3px}button{border:0}a{color:var(--blue)}.layout{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--nav);color:#eaf1ff;padding:27px 16px 21px}.brand{display:flex;align-items:center;gap:12px;padding:0 10px 24px}.brandmark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#588af8,#2657ce);font-size:21px;font-weight:800;box-shadow:0 6px 15px #0003}.brand strong{display:block;font-size:16px;line-height:1.2}.brand small{color:#93a9c5;font-size:12px}.navlabel{font-weight:700;color:#8da2bf;font-size:11px;letter-spacing:1.15px;margin:20px 11px 8px}.nav button{display:flex;width:100%;text-align:left;align-items:center;gap:10px;padding:12px 11px;margin:3px 0;background:none;color:#b9c9de;border-radius:8px;font-size:14px}.nav button:hover,.nav button.active{background:#263b61;color:#fff}.nav button.active{box-shadow:inset 3px 0 #77a3ff}.navicon{width:21px;text-align:center;display:inline-block;color:#a8c1f0;font-weight:600}.navcount{margin-left:auto;background:#ffffff16;border-radius:5px;padding:1px 5px;font-size:12px}.profile{margin-top:auto;border-top:1px solid #ffffff20;padding:16px 8px 0;display:flex;align-items:center;gap:10px;color:#e3eaf7}.avatar{display:grid;place-items:center;background:#314f7b;border-radius:50%;width:35px;height:35px;font-weight:700}.profile small{display:block;color:#9eb3ce}.workspace{min-width:0}.topbar{background:#fff;border-bottom:1px solid var(--line);height:70px;display:flex;align-items:center;padding:0 32px;gap:18px;position:sticky;top:0;z-index:5}.crumb{font-size:14px;font-weight:600;white-space:nowrap}.search{margin-left:auto;max-width:330px;width:100%;display:flex;gap:9px;align-items:center;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;color:var(--muted)}.search input{border:0;outline:0;background:transparent;width:100%;font-size:14px;color:var(--ink)}.language{display:flex;background:#f0f3f8;border-radius:8px;padding:3px}.language button{padding:5px 9px;border-radius:5px;background:none;color:#62738c;font-size:12px;font-weight:700}.language .active{color:var(--blue);background:#fff;box-shadow:0 1px 4px #17243a14}.main{max-width:1400px;margin:auto;padding:30px 32px 50px}.eyebrow{font-size:12px;font-weight:700;color:#486baf;letter-spacing:1.3px;text-transform:uppercase}.hero{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;margin-bottom:24px}.hero h1{font-size:31px;letter-spacing:-.9px;line-height:1.12;margin:7px 0 8px}.hero p{margin:0;color:var(--muted);max-width:730px}.datebox{text-align:right;font-size:13px;color:var(--muted);flex-shrink:0}.datebox b{color:var(--ink);display:block}.banner{border:1px solid #c9d8fa;background:#edf3ff;border-radius:11px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;margin:0 0 20px;font-size:14px;color:#38578c}.banner strong{color:#20447d}.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:0 0 24px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:17px 18px;min-width:0}.stat label{font-size:13px;color:var(--muted);font-weight:600;display:block}.stat strong{font-size:30px;font-weight:750;display:block;letter-spacing:-1px;margin:6px 0 0;line-height:1.2}.stat small{color:#708096;font-size:12px}.stat .red{color:#be4545}.stat .green{color:#07876d}.split{display:grid;grid-template-columns:minmax(0,1fr) 276px;gap:21px;align-items:start}.sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.sectiontitle h2{font-size:19px;letter-spacing:-.25px;margin:0}.subtle{font-size:13px;color:var(--muted)}.filterbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.filterbar select,.select,textarea{background:white;color:var(--ink);border:1px solid #dce4ef;border-radius:7px;padding:9px 10px;font-size:14px;max-width:100%}.filterbar button{background:white;border:1px solid var(--line);border-radius:7px;padding:8px 11px;color:var(--muted);font-size:13px}.filterbar button.active{background:#e7efff;border-color:#bdd0fa;color:#2456d7;font-weight:650}.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.list{display:grid;gap:11px}.article{padding:18px 19px;position:relative}.article.read{border-left:3px solid #31a68d}.article.highlight{border-top:3px solid #416fe2}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;border-radius:5px;padding:3px 7px;background:#edf2ff;color:#2e55a6;font-weight:650;font-size:12px}.pill.alert{background:#fff1ed;color:#ae3935}.pill.gold{background:#fef3df;color:#956200}.pill.gray{background:#f0f3f8;color:#566987}.pill.green{background:#e8f7f1;color:#08765c}.article h3{margin:10px 0 7px;font-size:19px;line-height:1.3;letter-spacing:-.25px}.article p{margin:0;color:#52637c;font-size:15px}.article-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #eef2f6;flex-wrap:wrap}.actions{display:flex;gap:6px;flex-wrap:wrap}.iconbtn,.btn{border-radius:7px;background:#fff;border:1px solid #dce4ef;color:#536783;font-weight:600;font-size:13px;padding:8px 10px;display:inline-flex;align-items:center;gap:6px;justify-content:center;text-decoration:none}.iconbtn.on{background:#e8f0ff;color:#2456d7;border-color:#b9cbf7}.primary{background:#2456d7;color:#fff;border-color:#2456d7}.primary:hover{background:#1744ba}.btn:hover,.iconbtn:hover{border-color:#9bb8f4}.detail{margin-top:15px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:13px}.detail h4{margin:0 0 3px;font-size:14px;color:var(--ink)}.detail .note{border-left:3px solid #7ea3fc;padding:9px 13px;background:#f5f8fe;border-radius:0 6px 6px 0}.sidebar-card{padding:19px;margin-bottom:15px}.sidebar-card h3{margin:0 0 7px;font-size:16px}.sidebar-card .subtle{margin:0 0 15px}.progress{height:8px;background:#e6edf7;border-radius:999px;overflow:hidden;margin:12px 0 9px}.progress i{display:block;height:100%;background:#2860de;border-radius:999px}.cloudline{margin:11px 0;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px}.cloudline button{background:none;color:#31486d;text-align:left;padding:0;font:inherit}.cloudline button:hover{color:var(--blue)}.cloudline b{font-size:12px;color:#6b7b92}.bar{height:4px;background:#e6ebf4;border-radius:10px;margin-top:5px}.bar i{display:block;height:4px;background:#6c94e8;border-radius:10px}.cloudgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}.cloudtile{padding:17px;text-align:left;display:flex;flex-direction:column;background:#fff;min-height:116px}.cloudtile:hover,.cloudtile.chosen{border-color:#7c9fe8;background:#f1f6ff}.cloudtile strong{font-size:16px;line-height:1.2;margin-bottom:11px}.cloudtile span{color:#536783;font-size:13px}.months{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:22px}.month{padding:15px;display:flex;flex-direction:column;align-items:flex-start;background:#fff;min-height:88px;border-radius:9px}.month b{font-size:15px;text-transform:capitalize}.month span{font-size:13px;color:var(--muted);margin-top:3px}.month.chosen{border-color:#4677e5;background:#ebf2ff}.empty{padding:28px 20px;text-align:center;color:#6a7b92;font-size:15px}.newsletter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.selector{padding:16px}.selectrow{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:11px 0;font-size:14px}.selectrow input{accent-color:var(--blue);width:18px;height:18px;flex-shrink:0}.selectrow label{cursor:pointer;flex:1}.newsletter-paper{padding:24px;background:white;border-radius:11px;border:1px solid var(--line);font-size:14px}.newsletter-paper h2{margin:0;font-size:25px;line-height:1.15}.newsletter-paper h3{margin:20px 0 7px;font-size:17px;color:#23479a}.newsletter-paper p{margin:5px 0;color:#52637c}.newsletter-paper article{border-top:1px solid #e1e7f0;padding-top:13px;margin-top:14px}.newsletter-paper a{font-size:12px}.exportbar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.tasktext{width:100%;min-height:80px;margin-top:6px;resize:vertical}.taskrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.source-list{display:grid;gap:10px}.source-list a{display:block;padding:13px 15px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:8px;font-weight:600}.toast{position:fixed;bottom:20px;right:22px;max-width:calc(100% - 44px);z-index:20;background:#1a2e4d;color:#fff;padding:11px 16px;border-radius:9px;font-size:14px;box-shadow:0 6px 24px #13233a30}.mobile-nav{display:none}.error{background:#ffefef;color:#a23333;padding:12px;border-radius:8px;margin:8px 0}.hidden{display:none!important}.loading{padding:40px;color:#65758a}button[disabled]{opacity:.5;cursor:not-allowed}.live-dot{height:8px;width:8px;border-radius:50%;background:#2b9e8a;display:inline-block;margin-right:5px}
+@media(max-width:1100px){.split{grid-template-columns:1fr}.sidepanel{display:grid;grid-template-columns:1fr 1fr;gap:15px}.sidebar-card{margin:0}.statrow{grid-template-columns:repeat(2,1fr)}.newsletter{grid-template-columns:1fr}.layout{grid-template-columns:214px minmax(0,1fr)}.main{padding:25px 22px}.topbar{padding:0 22px}.cloudgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.layout{display:block}aside{display:none}.topbar{height:auto;min-height:65px;padding:10px 13px;gap:10px}.crumb{display:none}.search{max-width:none}.mobile-nav{display:block;width:100%;background:#14223a;color:white;padding:8px 13px;border:0;border-radius:0}.main{padding:22px 13px}.hero{display:block}.hero h1{font-size:27px}.datebox{text-align:left;margin-top:12px}.statrow{gap:9px}.stat{padding:12px}.stat strong{font-size:25px}.sidepanel{display:block}.sidebar-card{margin-bottom:12px}.months{grid-template-columns:repeat(2,1fr)}.cloudgrid{grid-template-columns:1fr 1fr}.article{padding:15px}.article h3{font-size:18px}.article-footer{align-items:flex-start}.newsletter-paper{padding:17px}}
+@media print{body{background:white}.layout{display:block}aside,.topbar,.mobile-nav,.hero,.selector,.exportbar,.banner,.toast{display:none!important}.main{padding:0;max-width:none}.newsletter{display:block}.newsletter-paper{border:none;padding:0}.newsletter-paper article{break-inside:avoid}.print-hide{display:none!important}}
+:root{--ink:#112c50;--blue:#234db8;--paper:#fff;--line:#dce4ee;font-family:'Avenir Next','Segoe UI',sans-serif}body{background:white}.mast,.main{width:min(1180px,92%);margin:auto;padding:0}.mast>div,.issue,.toolbar,.foot,.by,.tools,.ask,dialog header{display:flex;align-items:center;gap:16px}.mast>div,.issue,.toolbar,dialog header{justify-content:space-between}.mast>div{padding:21px 0}.logo{background:none;display:flex;align-items:center;gap:10px;font-size:23px;line-height:1;font-weight:750;color:var(--ink);letter-spacing:-1px;text-align:left;padding:0}.logo i{display:block;width:44px;height:24px;border-radius:20px;background:#2455ce;position:relative;margin-top:8px}.logo i:before{content:'';position:absolute;left:8px;top:-10px;width:27px;height:27px;border-radius:50%;background:#2455ce}.logo small{display:block;font-size:14px;letter-spacing:0;font-weight:500;margin-top:4px}.mast nav{display:flex;gap:30px;overflow:auto;border-bottom:1px solid var(--line)}.mast nav button{white-space:nowrap;padding:9px 0 13px;background:none;color:#53657c;font-size:15px}.mast nav button.active{color:var(--blue);box-shadow:inset 0 -3px var(--blue);font-weight:650}.main{padding:32px 0 70px}.issue h1,.hero h1{font-size:clamp(34px,4vw,55px);font-weight:650;letter-spacing:-.055em;line-height:1.04;margin:0}.issue>div{text-align:right;font-size:14px;color:#516987}.toolbar{margin:19px 0 7px;font-size:14px;color:var(--muted);flex-wrap:wrap;gap:6px}.filterbar{margin:0}.filterbar select,.filterbar button{padding:7px 10px}.coverage{font-size:13px;color:#53657c;margin:12px 0 20px}.coverage summary{cursor:pointer}.story{display:flex;align-items:stretch;border-bottom:1px solid var(--line);padding:24px 0}.story .copy{width:100%;min-width:0}.story h2{margin:9px 0;line-height:1.12;letter-spacing:-.04em;font-size:clamp(24px,2.4vw,32px)}.story h2 button{font:inherit;letter-spacing:inherit;background:none;color:inherit;padding:0;text-align:left}.story h2 button:hover{color:var(--blue)}.story p{max-width:78ch;margin:0;color:#415976;line-height:1.6}.lead{background:#edf5ff;border:0;border-radius:20px;overflow:hidden;padding:0;display:grid;grid-template-columns:57% 43%}.lead .copy{padding:clamp(24px,3vw,46px)}.lead h2{font-size:clamp(30px,3vw,44px);margin:18px 0}.by{font-size:13px;color:#526682;flex-wrap:wrap;gap:12px}.by b{color:#204eb7;font-size:14px}.sky{position:relative;overflow:hidden}.sky canvas{position:absolute;width:100%;height:100%;object-fit:cover}.foot{margin-top:22px;gap:12px;flex-wrap:wrap}.open,.ask,.tool{display:inline-flex;align-items:center;font-size:14px;font-weight:600;background:none;color:#244577;gap:6px;padding:8px 4px}.open{background:#173d98;color:white;border-radius:8px;padding:10px 15px}.tools{margin-left:auto;gap:6px}.tool{padding:9px;border-radius:50%}.tool span{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}.tool:hover,.tool.on,.ask:hover{background:#d7e7ff;color:#0c43b6}.on svg{stroke-width:2.8}.hero p{margin-top:14px}.search{max-width:280px}.search input{min-width:0}.card{box-shadow:none}.article p{font-size:16px}dialog{border:none;border-radius:18px;width:min(760px,96%);padding:0;max-height:92dvh;color:var(--ink)}dialog::backdrop{background:#10284985}dialog header{padding:13px 6%;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);font-size:14px}dialog section{padding:26px 7% 40px}dialog h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.04em;margin:16px 0}dialog h3{margin:23px 0 4px}dialog p{line-height:1.65;margin:10px 0;color:#354e6d}.question{background:#edf5ff;padding:20px;border-radius:14px;margin-top:30px}.question label{font-weight:700;font-size:19px}.question textarea{width:100%;margin-top:10px;font-size:16px}.question p,#feedback{font-size:14px}body:has(dialog[open]){overflow:hidden}.issue>div{flex-shrink:0}
+@media(max-width:850px){.lead{grid-template-columns:1fr}.sky{order:-1;height:210px}.sky canvas{object-position:center 42%}.mast nav{gap:20px}.mast>div{flex-wrap:wrap;gap:12px}.search{order:3;max-width:none}.main{padding-top:22px}.toolbar{gap:12px}.issue>div{font-size:12px}.tools{margin-left:0}.foot{gap:6px}.lead .copy{padding:20px}.filterbar select{max-width:100%}.question{padding:14px}.question .btn{margin-top:6px}}
+@media print{.mast{display:none}.main{width:100%}}
+#reader{color-scheme:only light;background:#fff;color:#112c50}
+#reader section,#reader header,#reader textarea{background:#fff;color:#112c50}
+#reader p{color:#263b52}
+#reader .by,#reader .subtle,#reader textarea::placeholder{color:#475a70;opacity:1}
+#reader .question{background:#edf5ff}
+
+:root{color-scheme:only light}
+.cloudtile,.cloudtile strong,.month,.month b{color:#102c58}
+.cloudtile:hover strong,.cloudtile.chosen strong,.month.chosen b{color:#153e91}
+.cloudtile.chosen,.month.chosen{background:#e5efff;border-color:#2456d7}
+.logo i:after{content:'✦';position:absolute;right:-5px;top:-15px;color:#ffad32;font:22px/1 Arial;text-shadow:0 0 2px white}
+.logo small{font-size:13px}.logo{gap:15px}
+.newsletter{grid-template-columns:minmax(310px,2fr) minmax(0,3fr);gap:26px}
+.newsletter-paper{padding:0;overflow:hidden;overflow-wrap:anywhere;color-scheme:only light}
+.newsletter-paper a{font-size:inherit}.newsletter>div{min-width:0}
+.edits{padding-top:12px}.edits label{display:block;font-weight:600;margin:12px 0;font-size:14px}
+.edits textarea{display:block;width:100%;margin-top:5px;font-size:15px;line-height:1.5;resize:vertical}
+.edits summary{cursor:pointer;font-size:15px;font-weight:600;padding:11px 0;color:#153e91}
+.edits details{border-top:1px solid #d6e0ef}
+@media(max-width:920px){.newsletter{grid-template-columns:minmax(0,1fr)}}
+@media print{.newsletter{display:block}.newsletter-paper{overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}.newsletter-paper tr{break-inside:avoid}}
+</style></head>
+<body><header class="mast"><div><button class="logo" onclick="go('weekly')"><i></i><span>Simón Says<small>Salesforce Intelligence Hub</small></span></button><label class="search"><input id="search" type="search" aria-label="Buscar"></label><div class="language"><button id="es" onclick="changeLang('es')">ES</button><button id="en" onclick="changeLang('en')">EN</button></div></div><nav id="nav"></nav></header><main id="main" class="main"></main><dialog id="reader"></dialog><div class="toast hidden" id="toast" role="status"></div>
+<script>
+const LOCAL=true;
+const SEED={
+  "articles": [
+    {
+      "id": "spring26",
+      "date": "2026-01-09",
+      "cloud": "Salesforce Platform",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "Anuncio",
+      "minutes": 7,
+      "title": "Spring ’26: agentes, datos y automatización",
+      "titleEn": "Spring ’26: agents, data and automation",
+      "summary": "Salesforce presenta la release Spring ’26 con mejoras de ventas, servicio y construcción de agentes. La disponibilidad anunciada empieza el 23 de febrero; algunas funciones se pospusieron.",
+      "summaryEn": "Salesforce introduces Spring ’26 with sales, service and agent-building improvements. Announced rollout starts February 23; some features were postponed.",
+      "use": "Proponer una revisión de procesos manuales para identificar automatizaciones de alto retorno.",
+      "useEn": "Review manual processes to identify high-value automation.",
+      "research": "Contrastar cada funcionalidad con sus fechas de disponibilidad y requisitos de edición.",
+      "researchEn": "Check each feature's availability and edition requirements.",
+      "url": "https://www.salesforce.com/news/stories/spring-2026-product-release-announcement/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "anthropic",
+      "date": "2026-02-02",
+      "cloud": "Agentforce",
+      "kind": "Actualidad",
+      "priority": "Alta",
+      "status": "Anuncio",
+      "minutes": 6,
+      "title": "Salesforce y Anthropic amplían la integración con Claude",
+      "titleEn": "Salesforce and Anthropic expand Claude integration",
+      "summary": "La colaboración introduce extensiones MCP que permiten utilizar contexto empresarial y acciones gobernadas de Salesforce en Claude, comenzando por Slack.",
+      "summaryEn": "The partnership introduces MCP extensions for trusted enterprise context and governed actions in Claude, starting with Slack.",
+      "use": "Diseñar experiencias de trabajo con agentes sin obligar a los usuarios a cambiar de interfaz.",
+      "useEn": "Design agent-based workflows without forcing users to switch interfaces.",
+      "research": "Evaluar permisos, fuentes de contexto y alcance de acciones MCP.",
+      "researchEn": "Assess permissions, context sources and MCP action scope.",
+      "url": "https://www.salesforce.com/news/stories/salesforce-anthropic-trusted-context-ai-actions-on-claude/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "contact-center",
+      "date": "2026-03-10",
+      "cloud": "Service Cloud",
+      "kind": "Actualidad",
+      "priority": "Alta",
+      "status": "Anuncio",
+      "minutes": 7,
+      "title": "Agentforce Contact Center reúne canales y CRM",
+      "titleEn": "Agentforce Contact Center unifies channels and CRM",
+      "summary": "Salesforce anuncia una solución que integra voz, canales digitales, CRM y agentes para facilitar autoservicio y traspasos a atención humana.",
+      "summaryEn": "Salesforce announces a solution combining voice, digital channels, CRM and agents for self-service and human handoffs.",
+      "use": "Reducir fricción en atención y conectar el historial comercial con el servicio.",
+      "useEn": "Reduce service friction and connect commercial history to service.",
+      "research": "Mapear casos repetitivos, transferencias y métricas de calidad antes de un piloto.",
+      "researchEn": "Map repetitive cases, handoffs and quality metrics before a pilot.",
+      "url": "https://www.salesforce.com/news/stories/agentforce-contact-center-announcement/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "agentforce-sales",
+      "date": "2026-03-16",
+      "cloud": "Sales Cloud",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "GA parcial",
+      "minutes": 7,
+      "title": "Agentforce Sales: agentes especializados en ventas",
+      "titleEn": "Agentforce Sales: specialized sales agents",
+      "summary": "El catálogo anunciado incluye agentes para interacción, pipeline, preparación de cuentas y presupuestos; algunos ya disponibles y prospección anunciada para el 30 de marzo.",
+      "summaryEn": "The announced portfolio includes engagement, pipeline, account prep and quoting agents; some already available and prospecting announced for March 30.",
+      "use": "Automatizar cualificación y seguimiento de leads procedentes de campañas B2B.",
+      "useEn": "Automate qualification and follow-up for B2B campaign leads.",
+      "research": "Revisar el add-on de Agentforce for Sales y diseñar criterios de escalado humano.",
+      "researchEn": "Review Agentforce for Sales add-on and design human escalation rules.",
+      "url": "https://www.salesforce.com/news/stories/agentforce-sales-announcement/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "google-cloud",
+      "date": "2026-04-22",
+      "cloud": "Agentforce",
+      "kind": "Actualidad",
+      "priority": "Alta",
+      "status": "Anuncio",
+      "minutes": 6,
+      "title": "Google Cloud y Salesforce conectan flujos de IA",
+      "titleEn": "Google Cloud and Salesforce connect AI workflows",
+      "summary": "La alianza ampliada busca que agentes utilicen contexto y ejecuten flujos entre ambos ecosistemas, desde herramientas como Workspace y Slack.",
+      "summaryEn": "The expanded partnership targets contextual agent workflows across both ecosystems, from tools such as Workspace and Slack.",
+      "use": "Identificar clientes con Google Cloud o BigQuery donde encajen integraciones gobernadas.",
+      "useEn": "Identify Google Cloud or BigQuery clients suited to governed integrations.",
+      "research": "Validar conectividad, seguridad, trazabilidad y disponibilidad efectiva de cada integración.",
+      "researchEn": "Validate connectivity, security, traceability and actual integration availability.",
+      "url": "https://www.salesforce.com/uk/news/press-releases/2026/04/22/salesforce-google-cloud-launch-new-integrations-deep-context/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "summer26",
+      "date": "2026-05-11",
+      "cloud": "Salesforce Platform",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "Anuncio",
+      "minutes": 7,
+      "title": "Summer ’26: orquestación multiagente y activación",
+      "titleEn": "Summer ’26: multi-agent orchestration and activation",
+      "summary": "El anuncio de Summer ’26 destaca coordinación de agentes, autoservicio y capacidades de activación en tiempo real; la fecha comunicada es el 15 de junio.",
+      "summaryEn": "The Summer ’26 announcement highlights agent coordination, self-service and real-time activation; the announced date is June 15.",
+      "use": "Proponer pilotos multicloud conectando marketing, servicio y ventas.",
+      "useEn": "Propose multicloud pilots linking marketing, service and sales.",
+      "research": "Comparar la orquestación con Flow y con integraciones existentes; comprobar costes y GA.",
+      "researchEn": "Compare orchestration with Flow and existing integrations; check costs and GA.",
+      "url": "https://www.salesforce.com/news/stories/summer-2026-product-release-announcement/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "connections",
+      "date": "2026-06-03",
+      "cloud": "Marketing Cloud Next",
+      "kind": "Actualidad",
+      "priority": "Alta",
+      "status": "Anuncio",
+      "minutes": 8,
+      "title": "Connections: equipos de marketing con agentes",
+      "titleEn": "Connections: agent-powered marketing teams",
+      "summary": "Salesforce presenta agentes para apoyar generación de pipeline, contenido y campañas, manteniendo el control estratégico en el equipo de marketing.",
+      "summaryEn": "Salesforce introduces agents to support pipeline generation, content and campaigns while marketers retain strategic control.",
+      "use": "Diseñar un piloto de campaña con aprobaciones de marca y objetivos de conversión.",
+      "useEn": "Design a campaign pilot with brand approval and conversion goals.",
+      "research": "Contrastar qué agentes están GA y medir tiempo de lanzamiento, rendimiento y calidad.",
+      "researchEn": "Confirm which agents are GA; measure launch time, performance and quality.",
+      "url": "https://www.salesforce.com/news/stories/agentic-marketing-teams-announcement/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "commerce-jun",
+      "date": "2026-06-24",
+      "cloud": "Commerce Cloud",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "GA parcial",
+      "minutes": 7,
+      "title": "Commerce incorpora agentes para compradores y comercios",
+      "titleEn": "Commerce adds agents for shoppers and merchants",
+      "summary": "Salesforce anuncia disponibilidad general de Shopper Agent, Buyer Agent y Merchant Agent y prevé integraciones externas adicionales.",
+      "summaryEn": "Salesforce announces general availability of Shopper Agent, Buyer Agent and Merchant Agent, with further external integrations planned.",
+      "use": "Explorar asistentes de compra conectados a catálogo, inventario y fidelización.",
+      "useEn": "Explore shopping assistants linked to catalog, inventory and loyalty.",
+      "research": "Verificar canales soportados, permisos de catálogo y tratamiento de pedidos.",
+      "researchEn": "Verify supported channels, catalog permissions and order handling.",
+      "url": "https://www.salesforce.com/news/stories/agentforce-commerce-announcement/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "commerce-jul",
+      "date": "2026-07-06",
+      "cloud": "Commerce Cloud",
+      "kind": "Actualidad",
+      "priority": "Media",
+      "status": "GA parcial",
+      "minutes": 5,
+      "title": "Expansión comercial de Agentforce Commerce",
+      "titleEn": "Agentforce Commerce market expansion",
+      "summary": "El comunicado regional de Salesforce detalla cómo los agentes de compra y operación pueden conectar experiencias comerciales y canales de IA. Algunas integraciones seguían anunciadas.",
+      "summaryEn": "Salesforce's regional announcement details shopper and merchant agents connecting commerce and AI channels. Some integrations were still planned.",
+      "use": "Evaluar descubrimiento de productos en nuevos canales sin perder control del catálogo.",
+      "useEn": "Evaluate product discovery in new channels while retaining catalog control.",
+      "research": "Revisar feeds, reglas de disponibilidad y experiencia posventa.",
+      "researchEn": "Review feeds, availability rules and post-purchase experience.",
+      "url": "https://www.salesforce.com/ap/news/press-releases/2026/07/06/as-ai-agents-transform-commerce-salesforce-unleashes-its-biggest-agentforce-commerce-release-yet/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "headless",
+      "date": "2026-08-25",
+      "cloud": "Data 360",
+      "kind": "Actualidad",
+      "priority": "Alta",
+      "status": "GA parcial",
+      "minutes": 9,
+      "title": "Headless 360 y servidores MCP de datos y marketing",
+      "titleEn": "Headless 360 and data/marketing MCP servers",
+      "summary": "Salesforce presenta capacidades reutilizables para operar desde agentes. Data 360 MCP expone acciones de modelado, segmentación y activación; Marketing Engagement MCP se anuncia como GA.",
+      "summaryEn": "Salesforce introduces reusable agent-operated capabilities. Data 360 MCP exposes modelling, segmentation and activation actions; Marketing Engagement MCP is announced as GA.",
+      "use": "Acelerar tareas operativas de segmentación y gestión de campañas en clientes multicloud.",
+      "useEn": "Accelerate segmentation and campaign operations for multicloud clients.",
+      "research": "Probar acciones en sandbox, permisos mínimos, auditoría y consumo. No delegar cambios en producción sin aprobación.",
+      "researchEn": "Test actions in sandbox, least privilege, audit and consumption; require approval for production changes.",
+      "url": "https://www.salesforce.com/ap/news/press-releases/2026/08/25/salesforce-turns-enterprise-applications-into-enterprise-capabilities/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "dreamforce",
+      "date": "2026-09-15",
+      "cloud": "Salesforce Platform",
+      "kind": "Actualidad",
+      "priority": "Alta",
+      "status": "Anuncio",
+      "minutes": 8,
+      "title": "Dreamforce: AIforce lleva Salesforce a otras interfaces",
+      "titleEn": "Dreamforce: AIforce brings Salesforce to other interfaces",
+      "summary": "Salesforce anuncia una capa de interacción que pretende trasladar datos, flujos y controles de Salesforce a interfaces de IA externas.",
+      "summaryEn": "Salesforce announces an interface layer intended to bring Salesforce data, flows and controls into external AI interfaces.",
+      "use": "Plantear arquitecturas de integración donde CRM sea la capa de contexto y gobierno.",
+      "useEn": "Design integrations where CRM provides context and governance.",
+      "research": "Identificar componentes disponibles, límites técnicos y responsabilidades de seguridad.",
+      "researchEn": "Identify available components, technical limits and security responsibilities.",
+      "url": "https://www.salesforce.com/news/stories/aiforce-announcement/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "agentforce-sep",
+      "date": "2026-09-11",
+      "cloud": "Agentforce",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "GA parcial",
+      "minutes": 7,
+      "title": "Agentforce amplía su catálogo de agentes especializados",
+      "titleEn": "Agentforce expands its specialized agent portfolio",
+      "summary": "La compañía anuncia agentes orientados a tareas de negocio, con orquestación y optimización; la disponibilidad depende de cada capacidad.",
+      "summaryEn": "The company announces agents for business tasks, with orchestration and optimization; availability varies by capability.",
+      "use": "Explorar flujos de atención y marketing donde colaboren varios agentes.",
+      "useEn": "Explore service and marketing workflows involving several agents.",
+      "research": "Revisar Agent Optimizer, métricas de uso y trazas de las sesiones.",
+      "researchEn": "Review Agent Optimizer, usage metrics and session traces.",
+      "url": "https://www.salesforce.com/news/stories/agentforce-job-ready-ai-agents/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "winter-marketing",
+      "date": "2026-10-28",
+      "cloud": "Marketing Cloud Next",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "GA parcial",
+      "minutes": 9,
+      "title": "Winter ’27: campañas adaptativas y marketing headless",
+      "titleEn": "Winter ’27: adaptive campaigns and headless marketing",
+      "summary": "La documentación de marketing describe campañas optimizadas por agentes, contenido, RCS y mejoras de flujos. Salesforce comunica GA de Headless Marketing en octubre.",
+      "summaryEn": "Marketing documentation describes agent-optimized campaigns, content, RCS and flow improvements. Salesforce communicates Headless Marketing GA in October.",
+      "use": "Acelerar diseño de journeys y campañas omnicanal con controles editoriales.",
+      "useEn": "Accelerate journey and omnichannel campaign design with editorial controls.",
+      "research": "Comparar MC Next y Engagement, requisitos de integración, licencias y gobierno.",
+      "researchEn": "Compare MC Next and Engagement, integration requirements, licensing and governance.",
+      "url": "https://www.salesforce.com/blog/marketing-cloud-winter-27-release-what-you-need-to-know/",
+      "source": "Salesforce Blog"
+    },
+    {
+      "id": "engagement-winter",
+      "date": "2026-10-26",
+      "cloud": "Marketing Cloud Engagement",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "Release",
+      "minutes": 10,
+      "title": "Winter ’27: Journey Builder, Automation Studio y seguridad",
+      "titleEn": "Winter ’27: Journey Builder, Automation Studio and security",
+      "summary": "Las notas de Winter ’27 incluyen deduplicación de email en Journey Builder, consolidación de avisos y cambios de actividades con nombres de fichero. También documentan cambios de credenciales e integración.",
+      "summaryEn": "Winter ’27 notes include Journey Builder email deduplication, consolidated warnings and filename activity changes, plus credential and integration updates.",
+      "use": "Mejorar operaciones AMS y reducir impactos duplicados en journeys existentes.",
+      "useEn": "Improve AMS operations and reduce duplicate impacts in existing journeys.",
+      "research": "Evaluar journeys con identificadores compartidos, control de credenciales y regresión de automatizaciones.",
+      "researchEn": "Review journeys with shared identifiers, credential management and automation regression tests.",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_marketing_engagement.htm&language=en_US",
+      "source": "Salesforce Help"
+    },
+    {
+      "id": "data-formula",
+      "date": "2026-11-09",
+      "cloud": "Data 360",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "Actualización de nota",
+      "minutes": 8,
+      "title": "Conector de Marketing Cloud: transformación mediante fórmulas",
+      "titleEn": "Marketing Cloud connector: formula-field transformations",
+      "summary": "Salesforce actualiza la nota de transformación de datos de Marketing Cloud con campos de fórmula y la gestión de conexiones CRM en Data 360.",
+      "summaryEn": "Salesforce updates the note on Marketing Cloud data transformation with formula fields and CRM connection management in Data 360.",
+      "use": "Simplificar normalización de datos multifuente y preparación de segmentos.",
+      "useEn": "Simplify multisource data normalization and segment preparation.",
+      "research": "Comparar fórmula en ingesta y transformación posterior; medir latencia y consumo.",
+      "researchEn": "Compare formula-based ingestion with downstream transformation; measure latency and consumption.",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_c360_truth.htm&language=en_US&type=5",
+      "source": "Salesforce Help"
+    },
+    {
+      "id": "copilotforce",
+      "date": "2026-11-17",
+      "cloud": "Salesforce Platform",
+      "kind": "Actualidad",
+      "priority": "Media",
+      "status": "Anuncio",
+      "minutes": 5,
+      "title": "Copilotforce: Salesforce y Microsoft acercan el CRM a Copilot",
+      "titleEn": "Copilotforce: Salesforce and Microsoft bring CRM to Copilot",
+      "summary": "Salesforce comunica una integración para llevar contexto comercial y flujos de ventas a Microsoft Copilot.",
+      "summaryEn": "Salesforce announces an integration bringing customer context and sales workflows to Microsoft Copilot.",
+      "use": "Revisar oportunidades en organizaciones con Microsoft 365 y Salesforce.",
+      "useEn": "Review opportunities in organizations using Microsoft 365 and Salesforce.",
+      "research": "Comprobar alcance de productos, permisos y fecha comercial antes de presentar la solución.",
+      "researchEn": "Confirm product scope, permissions and commercial availability before proposing it.",
+      "url": "https://www.salesforce.com/news/content-types/news-announcements/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "loyalty-wallet",
+      "date": "2026-11-30",
+      "cloud": "Loyalty Management",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "Nota incorporada",
+      "minutes": 5,
+      "title": "Loyalty: monitorización del consumo de eventos en Digital Wallet",
+      "titleEn": "Loyalty: monitor event consumption in Digital Wallet",
+      "summary": "La modificación de las release notes incorpora seguimiento del consumo de eventos de Loyalty mediante Digital Wallet.",
+      "summaryEn": "The release-note change introduces monitoring of Loyalty event consumption via Digital Wallet.",
+      "use": "Mejorar el control de consumo en programas con promociones y transacciones de alto volumen.",
+      "useEn": "Improve consumption visibility in programs with high-volume promotions and transactions.",
+      "research": "Verificar métricas disponibles, límites y posibles optimizaciones de generación de eventos.",
+      "researchEn": "Verify metrics, limits and possible event-generation optimizations.",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_change_log.htm&language=en_US&release=208&type=5",
+      "source": "Salesforce Help"
+    },
+    {
+      "id": "chatgptforce",
+      "date": "2026-12-02",
+      "cloud": "Agentforce",
+      "kind": "Actualidad",
+      "priority": "Alta",
+      "status": "Anuncio",
+      "minutes": 8,
+      "title": "ChatGPTforce: Salesforce en el entorno de ChatGPT",
+      "titleEn": "ChatGPTforce: Salesforce in the ChatGPT experience",
+      "summary": "Salesforce y OpenAI anuncian una ampliación de su alianza para acceder a contexto CRM y ejecutar acciones con los permisos y controles existentes.",
+      "summaryEn": "Salesforce and OpenAI announce an expanded partnership for CRM context and actions using existing permissions and controls.",
+      "use": "Explorar flujos de trabajo conversacionales para perfiles de marketing y ventas.",
+      "useEn": "Explore conversational workflows for marketing and sales teams.",
+      "research": "Identificar funciones realmente disponibles, aprobar escenarios de uso y estudiar gobernanza.",
+      "researchEn": "Identify actually available features, approve use cases and assess governance.",
+      "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/",
+      "source": "Salesforce Newsroom"
+    },
+    {
+      "id": "loyalty-dec",
+      "date": "2026-12-07",
+      "cloud": "Loyalty Management",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "Nota incorporada",
+      "minutes": 8,
+      "title": "Loyalty: ventanas de actividad y gestión de puntos",
+      "titleEn": "Loyalty: activity windows and points management",
+      "summary": "La actualización semanal de notas incluye ventanas de cumplimiento para premios, secuencias dinámicas de débito de puntos y optimización de Transaction Journals. Se documentan nuevos campos en Promotion y PromotionPartyUsage.",
+      "summaryEn": "The weekly release-note update covers reward completion windows, dynamic points-debit sequences and Transaction Journal optimization, with new fields in Promotion and PromotionPartyUsage.",
+      "use": "Revisar retos de frecuencia, promociones acumulativas y consumo de eventos en retail.",
+      "useEn": "Review visit-frequency challenges, cumulative promotions and retail event consumption.",
+      "research": "Validar nuevos campos, precedencia de débito, límites de consumo y compatibilidad en sandbox.",
+      "researchEn": "Validate new fields, debit precedence, consumption limits and sandbox compatibility.",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.api_governance.htm&language=en_US&type=5",
+      "source": "Salesforce Help"
+    },
+    {
+      "id": "mcn-dec-claude",
+      "date": "2026-12-14",
+      "cloud": "Marketing Cloud Next",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "Nota incorporada",
+      "minutes": 7,
+      "title": "MC Next: skills de marketing en Claude",
+      "titleEn": "MC Next: marketing skills in Claude",
+      "summary": "Las notas actualizan las capacidades de agentes y aclaran que el uso de Salesforce dentro de Claude requiere Claude Team o Enterprise.",
+      "summaryEn": "The notes update agent features and clarify that Salesforce in Claude requires Claude Team or Enterprise.",
+      "use": "Diseñar asistentes de marketing con flujos y contexto de cliente aprobados.",
+      "useEn": "Design marketing assistants with approved workflows and customer context.",
+      "research": "Comprobar licencia, datos accesibles y controles de seguridad antes de una prueba de concepto.",
+      "researchEn": "Check licensing, accessible data and security controls before a proof of concept.",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.api_governance.htm&language=en_US&type=5",
+      "source": "Salesforce Help"
+    },
+    {
+      "id": "mcn-dec-buyer",
+      "date": "2026-12-14",
+      "cloud": "Marketing Cloud Next",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "Nota incorporada",
+      "minutes": 8,
+      "title": "Buyer Engagement Agent: métricas y avisos de conversión",
+      "titleEn": "Buyer Engagement Agent: conversion metrics and alerts",
+      "summary": "Las notas incorporan dashboard de pipeline, navegación por conversaciones y notificaciones Slack sobre citas o leads de alto interés; también nuevas acciones invocables.",
+      "summaryEn": "The notes add a pipeline dashboard, conversation drill-down and Slack notifications for meetings or high-intent leads, plus new invocable actions.",
+      "use": "Cerrar el ciclo entre automatización de marketing y cualificación comercial B2B.",
+      "useEn": "Close the loop between marketing automation and B2B sales qualification.",
+      "research": "Definir traspaso a CRM, criterios MQL/SQL, seguimiento de conversiones y controles de calidad.",
+      "researchEn": "Define CRM handoff, MQL/SQL criteria, conversion tracking and quality controls.",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.api_governance.htm&language=en_US&type=5",
+      "source": "Salesforce Help"
+    },
+    {
+      "id": "mcn-dec-content",
+      "date": "2026-12-14",
+      "cloud": "Marketing Cloud Next",
+      "kind": "Release",
+      "priority": "Alta",
+      "status": "Nota incorporada",
+      "minutes": 8,
+      "title": "Contenido agentic: nuevas variantes, marcas y CSS",
+      "titleEn": "Agentic content: new variants, brands and CSS",
+      "summary": "La actualización de diciembre añade capacidades de edición y personalización de contenido, gestión de marcas, variaciones dinámicas, imágenes alojadas y CSS de email.",
+      "summaryEn": "The December notes add content editing and personalization, brand management, dynamic variants, hosted images and email CSS.",
+      "use": "Agilizar la creación de variantes de email y contenido personalizado respetando la marca.",
+      "useEn": "Accelerate email variants and personalized content while respecting brand guidelines.",
+      "research": "Probar renderizado, aprobaciones editoriales, consistencia de marca y datos de personalización.",
+      "researchEn": "Test rendering, editorial approvals, brand consistency and personalization data.",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.api_governance.htm&language=en_US&type=5",
+      "source": "Salesforce Help"
+    },
+    {
+      "id": "mcn-dec-withdrawn",
+      "date": "2026-12-14",
+      "cloud": "Marketing Cloud Next",
+      "kind": "Alerta",
+      "priority": "Crítica",
+      "status": "Retirada de nota",
+      "minutes": 6,
+      "title": "Retiradas dos novedades de Marketing Cloud Next",
+      "titleEn": "Two Marketing Cloud Next features withdrawn from notes",
+      "summary": "Salesforce retira temporalmente la prueba de cambios de objetos de marketing en sandbox con sincronización Data 360 y la actualización de engagement scores: no están listas.",
+      "summaryEn": "Salesforce temporarily removes marketing-object sandbox testing with Data 360 sync and engagement score changes: they are not ready.",
+      "use": "Evitar comprometer en propuestas funciones que aún no estén disponibles.",
+      "useEn": "Avoid promising capabilities not yet available in proposals.",
+      "research": "Revisar preventas y roadmaps que den por hechas estas funciones; seguir futuras release notes.",
+      "researchEn": "Check proposals and roadmaps assuming these features; monitor future release notes.",
+      "url": "https://help.salesforce.com/s/articleView?id=platform.api_governance.htm&language=en_US&type=5",
+      "source": "Salesforce Help"
+    },
+    {
+      "id": "spring27-preview",
+      "date": "2026-12-15",
+      "cloud": "Marketing Cloud Engagement",
+      "kind": "Alerta",
+      "priority": "Alta",
+      "status": "Preview",
+      "minutes": 9,
+      "title": "Spring ’27 Preview: cambios en automatizaciones, seguridad y API",
+      "titleEn": "Spring ’27 Preview: automation, security and API changes",
+      "summary": "Las notas preliminares describen desactivación de automatizaciones disparadas por fichero con colas, nuevas medidas de seguridad y empaquetado entre unidades de negocio. No implica GA.",
+      "summaryEn": "Preview notes describe deactivation of file-triggered automations with queued files, new security measures and cross-business-unit packaging. This does not imply GA.",
+      "use": "Preparar el impacto sobre procesos SFTP, integraciones y despliegues multinegocio.",
+      "useEn": "Prepare for impact on SFTP processes, integrations and multi-business deployments.",
+      "research": "Crear un inventario de automatizaciones, integraciones API y controles de acceso para pruebas cuando proceda.",
+      "researchEn": "Inventory automations, API integrations and access controls for testing when appropriate.",
+      "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_marketing_engagement.htm&language=en_US&release=266&type=5",
+      "source": "Salesforce Help · Spring ’27 preview"
+    }
+  ],
+  "updatedAt": "2026-12-29",
+  "lastEdition": "2026-12-28",
+  "editionNote": "Selección inicial de diciembre con notas de semanas anteriores y preview Spring ’27; no se ha verificado exhaustivamente la semana del 21 al 27."
+};
+const clouds=['Marketing Cloud Engagement','Marketing Cloud Next','Data 360','Agentforce','Loyalty Management','Sales Cloud','Service Cloud','Commerce Cloud','Salesforce Platform'];
+const cn={'Marketing Cloud Engagement':'MCE','Marketing Cloud Next':'MC Next','Data 360':'Data 360','Agentforce':'Agentforce','Loyalty Management':'Loyalty','Sales Cloud':'Sales','Service Cloud':'Service','Commerce Cloud':'Commerce','Salesforce Platform':'Platform'};
+const pages=[['weekly','◈','Radar semanal','Weekly briefing'],['clouds','▦','Nubes y productos','Clouds & products'],['history','◷','Histórico mensual','Monthly archive'],['newsletter','▤','Newsletter','Newsletter'],['saved','☆','Favoritos','Bookmarks'],['tasks','✓','Investigación','Research'],['sources','◎','Fuentes y método','Sources & method']];
+let data={articles:[]},state={read:[],saved:[],tasks:[],selected:[],lang:'es',notes:{}},view='weekly',cloud='',kind='',onlyUnread=false,month='',selectionMonth='',expanded=new Set(),query='',saveQueue=Promise.resolve(),toastTimer;
+const $=id=>document.getElementById(id), E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), T=(es,en)=>state.lang==='en'?en:es, val=(a,k)=>state.lang==='en'?(a[k+'En']||a[k]):a[k];
+const dformat=d=>new Date(d+'T12:00:00').toLocaleDateString(state.lang==='en'?'en-GB':'es-ES',{day:'numeric',month:'short',year:'numeric'});const mformat=m=>new Date(m+'-15T12:00:00').toLocaleDateString(state.lang==='en'?'en-GB':'es-ES',{month:'long',year:'numeric'});
+const score=a=>({'Crítica':0,'Alta':1,'Media':2,'Baja':3}[a.priority]??4);const sorted=a=>[...a].sort((a,b)=>score(a)-score(b)||clouds.indexOf(a.cloud)-clouds.indexOf(b.cloud)||b.date.localeCompare(a.date));
+const activeMonth=()=>data.updatedAt?.slice(0,7)||new Date().toISOString().slice(0,7);
+const weekSet=()=>{if(data.issueIds)return data.articles.filter(a=>data.issueIds.includes(a.id));if(data.lastEdition==='2026-12-28')return data.articles.filter(a=>a.date.startsWith('2026-12'));let dt=new Date(data.lastEdition+'T12:00:00');dt.setDate(dt.getDate()-7);let start=dt.toISOString().slice(0,10);return data.articles.filter(a=>a.date>=start&&a.date<=data.lastEdition)};
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}
+function persist(){try{localStorage.setItem('simon-says-state-v1',JSON.stringify(state))}catch(e){toast(T('El navegador no permite guardar datos localmente.','The browser does not allow local storage.'))}}
+function go(v){view=v;cloud='';kind='';query='';$('search').value='';onlyUnread=false;expanded.clear();render();window.scrollTo(0,0)}
+function changeLang(lang){state.lang=lang;document.documentElement.lang=lang;persist();render()}
+function toggle(key,id){let a=state[key]||[];state[key]=a.includes(id)?a.filter(x=>x!==id):[...a,id];persist();render()}
+
+function setCloud(c){cloud=c;render()}function setKind(k){kind=k;render()}function setMonth(m){month=m;render()}function setSelectionMonth(m){selectionMonth=m;render()}
+function setNote(id,txt){state.notes[id]=txt;persist()}
+
+
+function priority(p){return T(p,({'Crítica':'Critical','Alta':'High','Media':'Medium','Baja':'Low'}[p]||p))}
+function kindLabel(k){return T(k,({'Release':'Release','Alerta':'Alert','Negocio':'Business','Formación':'Learning','Actualidad':'News'}[k]||k))}
+function cards(arr){let filt=sorted(arr).filter(a=>(!cloud||cloud===a.cloud)&&(!kind||kind===a.kind)&&(!onlyUnread||!state.read.includes(a.id))&&(!query||[a.title,a.titleEn,a.summary,a.summaryEn,a.cloud,a.kind,a.research].join(' ').toLowerCase().includes(query.toLowerCase())));return filt.length?'<div class="list">'+filt.map((a,i)=>card(a,i)).join('')+'</div>':'<div class="card empty">'+T('No hay novedades que coincidan. Cambia los filtros.','No matching updates. Change the filters.')+'</div>'}
+
+
+function filters(){return '<div class="filterbar"><select aria-label="Nube" onchange="setCloud(this.value)"><option value="">'+T('Todas las nubes','All clouds')+'</option>'+clouds.map(c=>'<option '+(cloud===c?'selected':'')+'>'+E(c)+'</option>').join('')+'</select><select aria-label="Tipo" onchange="setKind(this.value)"><option value="">'+T('Todos los tipos','All types')+'</option>'+['Release','Alerta','Negocio','Formación','Actualidad'].map(k=>'<option value="'+k+'" '+(kind===k?'selected':'')+'>'+kindLabel(k)+'</option>').join('')+'</select><button class="'+(onlyUnread?'active':'')+'" onclick="onlyUnread=!onlyUnread;render()">'+T('Solo pendientes','Unread only')+'</button></div>'}
+
+
+
+function history(){let current=activeMonth(),base=new Date(current+'-15T12:00:00');let ms=[];for(let i=0;i<12;i++){let d=new Date(base);d.setMonth(d.getMonth()-i);ms.push(d.toISOString().slice(0,7))}for(let m of data.articles.map(a=>a.date.slice(0,7)).sort().reverse())if(!ms.includes(m))ms.push(m);if(!month||!ms.includes(month))month=ms[0];return hero('12 '+T('MESES','MONTHS'),T('Histórico mensual','Monthly archive'),T('Una selección de hitos documentados. No es un inventario exhaustivo de releases.','A curated selection of documented milestones, not an exhaustive release inventory.'))+'<div class="months">'+ms.map(m=>'<button class="card month '+(month===m?'chosen':'')+'" onclick="setMonth(\''+m+'\')"><b>'+mformat(m)+'</b><span>'+quantity(data.articles.filter(a=>a.date.startsWith(m)).length,'hito','milestone','hitos','milestones')+'</span></button>').join('')+'</div><div class="sectiontitle"><h2 style="text-transform:capitalize">'+mformat(month)+'</h2></div>'+filters()+cards(data.articles.filter(a=>a.date.startsWith(month)))}
+function cloudView(){return hero(T('EXPLORAR','EXPLORE'),T('Nubes y productos','Clouds & products'),T('Consulta la evolución técnica y comercial de cada producto.','Explore each product’s technical and commercial evolution.'))+'<div class="cloudgrid">'+clouds.map(c=>'<button class="card cloudtile '+(cloud===c?'chosen':'')+'" onclick="setCloud(\''+c+'\')"><strong>'+E(c)+'</strong><span>'+quantity(data.articles.filter(a=>a.cloud===c).length,'novedad','update','novedades','updates')+'</span></button>').join('')+'</div>'+filters()+cards(data.articles)}
+function monthOptions(){let ms=[...new Set(data.articles.map(a=>a.date.slice(0,7)))].sort().reverse();return ms.map(m=>'<option value="'+m+'" '+(m===selectionMonth?'selected':'')+'>'+mformat(m)+'</option>').join('')}
+function chosenArticles(){return sorted(data.articles.filter(a=>a.date.startsWith(selectionMonth)&&state.selected.includes(a.id)))}
+function selectRecommended(){let items=data.articles.filter(a=>a.date.startsWith(selectionMonth)&&score(a)<=1).map(a=>a.id);state.selected=[...new Set([...state.selected,...items])];persist();render()}
+const palette={'Crítica':['#ffe1e3','#961932'],'Alta':['#ffebcc','#8a4200'],'Media':['#dfedff','#194c9a'],'Baja':['#dcf6e8','#10633e']};
+const marks=['✉','✦','◉','✧','★','↗','☏','▣','◆'];
+function quantity(n,es,en,ess,ens){return n+' '+T(n===1?es:ess,n===1?en:ens)}
+function badge(p){let [bg,fg]=palette[p]||palette.Media;return `<span style="display:inline-block;background-color:${bg};color:${fg};padding:4px 9px;border-radius:6px;font:bold 13px/18px Arial,sans-serif">${T('Prioridad ','')}${E(priority(p))}${T('',' priority')}</span>`}
+function statusText(s){return T(s,({'Anuncio':'Announcement','GA parcial':'Partial GA','Nota incorporada':'Note added','Actualización de nota':'Updated note','Retirada de nota':'Withdrawn note'}[s]||s))}
+function draftKey(){return selectionMonth+'-'+state.lang}
+function draft(){return state.edits?.[draftKey()]||{}}
+function writeDraft(key,v){state.edits??={};state.edits[draftKey()]??={};state.edits[draftKey()][key]=v;persist();$('paper').innerHTML=newsletterBody()}
+function custom(k,f){return draft()[k]?.trim()||f}
+function newsFields(x){let ctas={'spring27-preview':['Explorar la preview de Spring ’27','Explore the Spring ’27 preview'],'mcn-dec-withdrawn':['Revisar los cambios retirados','Review withdrawn changes'],'loyalty-dec':['Consultar las novedades de Loyalty','Explore Loyalty updates'],'mcn-dec-buyer':['Ver las novedades de Buyer Engagement','Review Buyer Engagement updates'],'mcn-dec-content':['Explorar las opciones de contenido','Explore content options'],'mcn-dec-claude':['Consultar requisitos de Claude','Check Claude requirements'],'chatgptforce':['Leer el anuncio de ChatGPTforce','Read the ChatGPTforce announcement']};
+return {title:val(x,'title'),summary:val(x,'summary'),use:val(x,'use'),research:val(x,'research'),cta:ctas[x.id]?T(...ctas[x.id]):T('Ver detalles de ','Explore ')+(cn[x.cloud]||x.cloud)}}
+function opening(a){let x=a[0];return {intro:T('Hola, equipo. Este mes os propongo empezar por '+x.cloud+'. '+(x.priority==='Crítica'?'Si estáis preparando una demo o una propuesta, revisad primero esta alerta.':'Antes de llevar la novedad a un cliente, veamos dónde merece la pena probarla.'),'Hi team, let’s start with '+x.cloud+' this month. '+(x.priority==='Crítica'?'Review this alert before your next demo or proposal.':'Let’s see where a pilot makes sense before pitching it to a client.')),challenge:val(x,'test')||extra[x.id]?.[state.lang==='es'?1:3]||val(x,'research')}}
+function editor(){let a=chosenArticles();if(!a.length)return '';let input=(k,t,v)=>`<label>${t}<textarea rows="${k.endsWith('cta')?2:4}" oninput="writeDraft('${k}',this.value)">${E(custom(k,v))}</textarea></label>`;let o=opening(a);return `<div class="edits"><h3>${T('Editar el correo','Edit email')}</h3>${input('intro',T('Introducción','Introduction'),o.intro)}${a.map(x=>`<details><summary>${E(val(x,'title'))}</summary>${Object.entries(newsFields(x)).map(([k,v],i)=>input(x.id+'-'+k,T(['Titular','Resumen','Aplicación','Investigación','Texto del botón'][i],['Headline','Summary','Application','Research','Button label'][i]),v)).join('')}</details>`).join('')}${input('challenge',T('Reto del mes','Monthly challenge'),o.challenge)}</div>`}
+function newsletterBody(){
+let a=chosenArticles();if(!a.length)return '<p style="padding:22px">'+T('Selecciona noticias para ver tu correo.','Select stories to preview your email.')+'</p>';
+let o=opening(a),txt=s=>E(s).replace(/\n/g,'<br>'),f=(x,k)=>txt(custom(x.id+'-'+k,newsFields(x)[k]));
+let table='role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;width:100%;font:16px/1.55 Arial,sans-serif;color:#142e50"';
+let h=`<table ${table}><tr><td bgcolor="#102c58" style="padding:26px 24px;color:#ffffff;background-color:#102c58"><div style="font:bold 33px/40px Arial,sans-serif;color:white">☁ Simón Says</div><div style="font-size:16px;color:#c6e6ff">Salesforce Monthly Brief &nbsp; / &nbsp; ${E(mformat(selectionMonth))}</div></td></tr>
+<tr><td style="padding:22px 24px 12px">${txt(custom('intro',o.intro))}</td></tr>
+<tr><td style="padding:8px 24px 18px"><div style="font-size:19px;font-weight:bold">${T('Si tienes dos minutos','If you have two minutes')}</div>${a.slice(0,3).map(x=>`<div style="margin-top:10px">${badge(x.priority)} &nbsp;<a href="${E(x.url)}" style="color:#17489f;font-size:15px">${f(x,'title')}</a></div>`).join('')}</td></tr>`;
+for(let c of new Set(a.map(x=>x.cloud))){
+h+=`<tr><td bgcolor="#e6f0ff" style="padding:12px 24px;background-color:#e6f0ff;color:#143f90;font:bold 19px/26px Arial,sans-serif;break-after:avoid">${marks[clouds.indexOf(c)]||'◆'} &nbsp;${E(c)}</td></tr>`;
+for(let x of a.filter(x=>x.cloud===c))h+=`<tr style="break-inside:avoid"><td style="padding:22px 24px 26px;border-bottom:1px solid #d6e0ef">${badge(x.priority)} &nbsp; <span style="font-size:14px;color:#415875">${E(statusText(x.status))}</span>
+<div style="margin:12px 0 8px;font:bold 22px/28px Arial,sans-serif;color:#102c58">${f(x,'title')}</div>${f(x,'summary')}
+<div style="margin:14px 0 12px"><strong>${T('¿Dónde encaja?','Where could we use it?')}</strong><br>${f(x,'use')}</div>
+<table ${table}><tr><td bgcolor="#eff8f6" style="border-left:4px solid #147e73;padding:12px 15px;background:#eff8f6;color:#12473f"><strong>${T('Para el equipo','For the team')}</strong><br>${f(x,'research')}</td></tr></table>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td height="16"></td></tr><tr><td bgcolor="#174ad4" style="background-color:#174ad4;border-radius:8px;padding:13px 19px;text-align:center"><a href="${E(x.url)}" target="_blank" style="font:bold 16px/22px Arial,sans-serif;color:#ffffff;text-decoration:none;display:block">${f(x,'cta')}</a></td></tr></table></td></tr>`
+}
+return h+`<tr><td style="padding:24px;color:#16335b;background-color:#fff1cf" bgcolor="#fff1cf"><div style="font:bold 22px/28px Arial,sans-serif;margin-bottom:8px">${T('El reto del mes','Monthly challenge')}</div>${txt(custom('challenge',o.challenge))}</td></tr></table>`}
+function exportHTML(){return `<!doctype html><html lang="${state.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Simón Says | ${E(selectionMonth)}</title></head><body style="margin:0 auto;max-width:680px;background:#fff;overflow-wrap:anywhere">${newsletterBody()}</body></html>`}
+
+function download(){if(!chosenArticles().length)return toast(T('Selecciona al menos una noticia.','Select at least one update.'));let a=document.createElement('a');let url=URL.createObjectURL(new Blob([exportHTML()],{type:'text/html;charset=utf-8'}));a.href=url;a.download='salesforce-intelligence-'+selectionMonth+'-'+state.lang+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+async function copyNewsletter(){if(!chosenArticles().length)return toast(T('Selecciona noticias.','Select updates.'));try{const html=new Blob([newsletterBody()],{type:'text/html'}),text=new Blob([$('paper').innerText],{type:'text/plain'});if(typeof ClipboardItem!=='undefined')await navigator.clipboard.write([new ClipboardItem({'text/html':html,'text/plain':text})]);else throw Error('HTML clipboard unavailable');toast(T('Copiado. Pégalo en Outlook.','Copied. Paste into Outlook.'))}catch{toast(T('No se ha podido copiar. Usa Descargar HTML.','Could not copy. Download HTML instead.'))}}
+function printNewsletter(){if(chosenArticles().length)window.print();else toast(T('Selecciona noticias.','Select updates.'))}
+function newsletter(){if(!selectionMonth)selectionMonth=activeMonth();let a=sorted(data.articles.filter(a=>a.date.startsWith(selectionMonth)));return hero(T('EDICIÓN MENSUAL','MONTHLY EDITION'),T('Mesa editorial','Editorial desk'),T('Elige los temas, revisa las recomendaciones y exporta la versión que quieras enviar a tu equipo.','Choose topics, review recommendations and export the version to send to your team.'))+'<div class="newsletter"><div class="card selector"><div class="sectiontitle"><h2>'+T('Selección de noticias','Select updates')+'</h2></div><select class="select" onchange="setSelectionMonth(this.value)">'+monthOptions()+'</select><div class="exportbar"><button class="btn primary" onclick="selectRecommended()">'+T('Seleccionar alta prioridad','Select high priority')+'</button><button class="btn" onclick="state.selected=state.selected.filter(id=>!data.articles.some(a=>a.id===id&&a.date.startsWith(selectionMonth)));persist();render()">'+T('Limpiar mes','Clear month')+'</button></div><div class="subtle">'+quantity(chosenArticles().length,'seleccionada','selected','seleccionadas','selected')+'</div>'+a.map(x=>'<div class="selectrow"><input type="checkbox" id="sel-'+E(x.id)+'" '+(state.selected.includes(x.id)?'checked':'')+' onchange="toggle(\'selected\',\''+E(x.id)+'\')"><label for="sel-'+E(x.id)+'"><b>'+E(val(x,'title'))+'</b><div class="subtle">'+E(x.cloud)+' '+badge(x.priority)+'</div></label></div>').join('')+editor()+'</div><div><div class="exportbar"><button class="btn primary" onclick="copyNewsletter()">'+T('Copiar a Outlook','Copy to Outlook')+'</button><button class="btn" onclick="download()">'+T('Descargar HTML / web','Download HTML / web')+'</button><button class="btn" onclick="printNewsletter()">'+T('Imprimir / PDF','Print / PDF')+'</button></div><div class="newsletter-paper" id="paper">'+newsletterBody()+'</div></div></div>'}
+function tasks(){let items=data.articles.filter(a=>state.tasks.includes(a.id));return hero(T('MI ESPACIO','MY SPACE'),T('Investigación pendiente','Research backlog'),T('Guarda líneas de investigación personal y añade conclusiones.','Save personal research topics and add findings.'))+(items.length?'<div class="list">'+items.map(a=>'<div class="card article"><div class="taskrow"><span class="pill">'+E(a.cloud)+'</span><button class="btn" onclick="toggle(\'tasks\',\''+E(a.id)+'\')">'+T('Completar / quitar','Complete / remove')+'</button></div><h3>'+E(val(a,'title'))+'</h3><p>'+E(val(a,'research'))+'</p><textarea class="tasktext" aria-label="'+T('Mis notas','My notes')+'" placeholder="'+T('Mis conclusiones y próximos pasos…','My findings and next steps…')+'" oninput="setNote(\''+E(a.id)+'\',this.value)">'+E(state.notes[a.id]||'')+'</textarea><a class="subtle" target="_blank" rel="noopener noreferrer" href="'+E(a.url)+'">'+T('Fuente original','Original source')+'</a></div>').join('')+'</div>':'<div class="card empty">'+T('Pulsa Investigar en cualquier noticia para añadir un tema.','Click Research on an update to add a topic.')+'</div>')}
+function exportData(){let a=document.createElement('a');let u=URL.createObjectURL(new Blob([JSON.stringify({data,state},null,2)],{type:'application/json'}));a.href=u;a.download='salesforce-intelligence-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+
+function valid(p){
+ const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v));
+ return !!p&&date(p.updatedAt)&&date(p.lastEdition)&&Array.isArray(p.articles)&&!(!p.articles.every(a=>a&&typeof a.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(a.id)&&typeof a.date==='string'&&typeof a.title==='string'&&typeof a.titleEn==='string'&&typeof a.summary==='string'&&typeof a.summaryEn==='string'&&typeof a.research==='string'&&typeof a.researchEn==='string'&&typeof a.use==='string'&&typeof a.useEn==='string'&&typeof a.cloud==='string'&&typeof a.source==='string'&&typeof a.kind==='string'&&typeof a.priority==='string'&&typeof a.minutes==='number'&&clouds.includes(a.cloud)&&['Alta','Media','Baja','Crítica'].includes(a.priority)&&['Release','Alerta','Negocio','Formación','Actualidad'].includes(a.kind)&&/^https:\/\//.test(a.url)))&&p.articles.every(a=>date(a.date)&&typeof a.url==='string'&&typeof a.status==='string'&&a.minutes>0&&a.minutes<=120)
+}
+function mergeEdition(base,p){
+ const latest=p.lastEdition>=base.lastEdition;
+ let map=new Map();
+ for(const item of (latest?[base,p]:[p,base]))for(const a of item.articles)map.set(a.id,a);
+ let head=latest?p:base;
+ return {articles:[...map.values()],updatedAt:head.updatedAt,lastEdition:head.lastEdition,editionNote:head.editionNote||'',issueIds:head.issueIds||(latest?p.articles.map(a=>a.id):undefined)}
+}
+async function loadIssues(){
+ if(location.protocol==='file:')return;
+ async function get(path){let r=await fetch('./'+path,{cache:'no-cache'});if(!r.ok)throw Error(path);return r.json()}
+ try{
+ let paths=await get('editions.json');
+ let errors=0;
+ for(let file of paths.filter(f=>/^salesforce-radar-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()){
+ try{const p=await get(file);if(!valid(p)||p.state)throw Error(file);data=mergeEdition(data,p)}
+ catch{errors++}
+ }
+ if(errors)throw Error('edition')
+ }catch{toast(T('Faltan ediciones. Se muestra el contenido disponible.','Some editions could not load. Showing available stories.'))}
+}
+async function importData(file){if(!file)return;try{let x=JSON.parse(await file.text());let p=x.data||x;if(!valid(p))throw Error('invalid');data=mergeEdition(data,p);localStorage.setItem('simon-says-editorial-v1',JSON.stringify(data));if(x.state){state={...state,...x.state};persist()}render();toast(T('Importación completada.','Import completed.'))}catch(e){toast(T('No se pudo importar: se requiere un JSON válido.','Import failed: a valid JSON is required.'))}}
+function sources(){return hero(T('CRITERIO EDITORIAL','EDITORIAL CRITERIA'),T('Fuentes y metodología','Sources & methodology'),T('Fuentes oficiales para confirmar cambios; fuentes independientes para contexto.','Official sources to verify changes; independent sources for context.'))+'<div class="card article"><h3>'+T('Fuentes de referencia','Reference sources')+'</h3><div class="source-list">'+[['Salesforce Release Notes','https://help.salesforce.com/s/articleView?id=release-notes.salesforce_release_notes.htm&language=en_US&type=5'],['Salesforce Newsroom','https://www.salesforce.com/news/'],['Salesforce Marketing Blog','https://www.salesforce.com/blog/category/marketing/'],['Salesforce Developers Blog','https://developer.salesforce.com/blogs'],['Salesforce Ben','https://www.salesforceben.com/'],['Trailhead','https://trailhead.salesforce.com/'],['Salesforce Trust','https://status.salesforce.com/']].map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+n+'</a>').join('')+'</div><h3>'+T('Reglas de publicación','Publication rules')+'</h3><p>'+T('Separar anuncios, preview y GA. Las fechas semanales de release notes se refieren a la semana indicada, no necesariamente al día exacto de publicación. Priorizar impacto comercial, seguridad y cambios obligatorios. Toda noticia incluye enlace original y una propuesta de investigación.','Separate announcements, preview and GA. Weekly release-note dates refer to the indicated week, not necessarily the exact publishing day. Prioritize commercial impact, security and mandatory changes. Each update includes its original link and a research suggestion.')+'</p><h3>'+T('Datos locales','Local data')+'</h3><p>'+T('GitHub Pages carga las ediciones publicadas. Tus lecturas, notas y borradores se guardan en este navegador. Importa el JSON de las futuras ediciones para acumular novedades, o exporta una copia de seguridad.','GitHub Pages loads published editions. Reading history, notes and drafts stay in this browser. Import the JSON from future briefings to accumulate updates, or export a backup.')+'</p><div class="exportbar"><button class="btn primary" onclick="document.getElementById(\'importfile\').click()">'+T('Importar edición JSON','Import JSON edition')+'</button><button class="btn" onclick="exportData()">'+T('Exportar copia','Export backup')+'</button><input id="importfile" type="file" accept="application/json,.json" hidden onchange="importData(this.files[0])"></div></div>'}
+const extra={"spring26": ["Separa las funciones anunciadas de las que afectan a usuarios sin intervención del administrador. Un cambio de fecha puede alterar tanto la formación como el alcance vendido.", "Clasifica diez funcionalidades por responsable, edición y fecha confirmada. Señala cuáles necesitan una prueba antes del despliegue.", "Separate announced features from changes that affect users automatically. A date change can affect training and scope.", "Classify ten features by owner, edition and confirmed date. Flag those needing a test before rollout."], "anthropic": ["El valor para un consultor está en delimitar qué parte del contexto de una cuenta necesita el asistente y qué decisión sigue correspondiendo al comercial.", "Simula la preparación de una reunión con dos perfiles de acceso. Compara los datos visibles y documenta qué acciones necesitan autorización.", "Decide which account context the assistant needs and which decisions stay with the sales rep.", "Simulate meeting prep using two permission profiles. Compare visible data and identify actions that require approval."], "contact-center": ["Cuando una conversación pasa de autoservicio a un agente humano, la calidad depende del contexto que se conserva. Mide las veces que el cliente repite información.", "Ensaya una devolución que empiece por chat y termine por teléfono. Registra si llegan el pedido, el motivo y los pasos previos.", "A human handoff depends on retaining context. Measure how often customers have to repeat information.", "Test a return that starts in chat and ends on the phone. Check that the order, reason and prior steps follow the customer."], "agentforce-sales": ["Una respuesta automática puede competir con un journey de nutrición que ya esté activo. El punto clave es quién se hace cargo del lead en cada momento.", "Traza un lead desde un formulario hasta la reserva de cita. Comprueba en qué momento se suspenden los recordatorios de marketing.", "Automated replies can overlap with active nurture journeys. Decide who owns the lead at each stage.", "Trace a form lead through meeting booking. Check when marketing reminders stop."], "google-cloud": ["En clientes que usan BigQuery conviene identificar qué sistema conserva el dato maestro y qué información requiere la conversación para resolver la petición.", "Dibuja el recorrido de una consulta de saldo de puntos. Asigna un propietario a cada dato y define qué ocurre si la consulta falla.", "For BigQuery clients, identify the system of record and the information needed to resolve each request.", "Map a points balance request. Assign each field an owner and define the fallback if the query fails."], "summer26": ["La coordinación entre agentes aporta valor cuando cada equipo tiene reglas propias. El riesgo es que dos procesos ejecuten la misma acción sobre un cliente.", "Prueba un cambio de dirección con un pedido abierto. Verifica quién actualiza el CRM, quién avisa al cliente y cómo se evita el doble envío.", "Coordinating agents helps when teams have different rules. Two processes might otherwise perform the same action.", "Test an address change with an open order. Check who updates CRM, who notifies the buyer and how duplicates are prevented."], "connections": ["Crear contenido más deprisa solo acorta la campaña si las aprobaciones y la selección de audiencias también avanzan. Conviene medir el proceso completo.", "Compara una campaña habitual y otra asistida con el mismo briefing. Mide horas de trabajo, correcciones y tiempo hasta aprobación.", "Faster content creation helps if approvals and audience selection keep pace. Measure the full campaign cycle.", "Compare assisted and standard campaigns using the same brief. Measure effort, revisions and approval time."], "commerce-jun": ["La recomendación de un producto depende de que precio, stock y condiciones promocionales coincidan con el checkout. Una sugerencia incorrecta puede generar incidencias.", "Prueba un producto agotado y un descuento exclusivo para socios. Contrasta cada respuesta con el carrito final.", "Recommendations depend on prices, stock and promotion terms matching checkout. Errors can generate support cases.", "Test an out-of-stock item and a members-only discount. Compare each response with the final basket."], "commerce-jul": ["Este comunicado regional da continuidad al anuncio de junio. Para una propuesta internacional conviene separar las funciones de tienda de la disponibilidad de cada canal externo.", "Prepara una matriz por país y canal con catálogo, moneda y capacidad de compra confirmada. Deja en revisión las integraciones futuras.", "This regional update follows June’s announcement. International proposals should distinguish store capabilities from channel availability.", "Build a country and channel matrix with catalog, currency and confirmed purchase support. Flag planned integrations."], "headless": ["En una operación de segmentación hay dos decisiones distintas. La primera es definir la audiencia y la segunda es autorizar que reciba una comunicación. Conviene registrar ambas.", "Utiliza datos sintéticos para reconstruir un segmento de compradores inactivos. Compara el recuento con SQL y revisa exclusiones antes de activar.", "Defining an audience and authorizing communication are separate decisions. Record both in the segmentation process.", "Use synthetic data to recreate a dormant-buyer segment. Compare the count with SQL and review exclusions before activation."], "dreamforce": ["Si el usuario actúa desde otra interfaz, hay que mantener la trazabilidad de lo que consultó, lo que pidió y el cambio que acabó en Salesforce.", "Documenta una actualización de oportunidad desde el origen hasta el historial del CRM. Incluye la ruta para corregir un importe erróneo.", "When users act through another interface, preserve the trace from their request to the resulting Salesforce change.", "Document an opportunity update through CRM history. Include how to correct an inaccurate amount."], "agentforce-sep": ["Una tarea completada puede ocultar varios intentos fallidos y derivaciones. El equipo necesita distinguir el resultado final del coste de cada paso.", "Reproduce cinco consultas frecuentes y clasifica las sesiones por resolución, derivación, reintentos y tiempo total.", "A completed task can hide failed attempts and handoffs. Separate the outcome from the cost of each step.", "Replay five common requests. Classify sessions by resolution, handoff, retries and elapsed time."], "winter-marketing": ["Para un cliente con Engagement y una posible adopción de Next, el primer paso es localizar dependencias de AMPscript, SQL y extensiones de datos en cada journey.", "Escoge una bienvenida sencilla y una reactivación multicanal. Estima qué piezas reutilizar, cuáles reconstruir y qué criterios validar.", "For an Engagement customer evaluating Next, map AMPscript, SQL and data extension dependencies in each journey.", "Pick a welcome journey and a multichannel reactivation. Estimate reuse, rebuilding effort and acceptance criteria."], "engagement-winter": ["Dos Contact Keys pueden compartir dirección de correo. La decisión de deduplicar debe contemplar si la personalización y el beneficio son individuales o comunes al hogar.", "Con cuentas de prueba, compara dos socios con email compartido y cupones distintos. Revisa destinatario, contenido y trazabilidad del envío.", "Two contact keys can share an address. Deduplication needs to account for member-level versus household benefits.", "Test two members sharing an email but holding different vouchers. Review recipient, content and tracking."], "data-formula": ["Una transformación en origen puede simplificar varias segmentaciones. Si la misma regla sigue activa en otra capa, el resultado podría cambiar dos veces.", "Compara una muestra de teléfonos nulos, internacionales y con prefijo duplicado antes y después de la fórmula. Cuenta los perfiles afectados.", "Upstream transformations can simplify segmentation. A rule still running downstream might transform values twice.", "Compare missing, international and double-prefixed phone numbers before and after the formula. Count affected profiles."], "copilotforce": ["En una organización con Microsoft 365 la utilidad dependerá de qué tareas comerciales se puedan resolver sin perder la referencia al registro de origen.", "Elige tres consultas de pipeline y comprueba que el resultado coincide con el informe CRM del mismo usuario y fecha.", "In Microsoft 365 organizations, value depends on completing sales tasks while retaining a link to the source record.", "Choose three pipeline queries and compare results with the CRM report for the same user and date."], "loyalty-wallet": ["En un programa de gran volumen, una campaña puede multiplicar los eventos por compra. El consumo por ticket permite comparar campañas de tamaños distintos.", "Estima eventos por cada mil tickets durante una semana normal y otra promocional. Revisa la diferencia frente al consumo observado.", "A campaign can multiply events per purchase. Events per receipt allow comparisons across campaigns of different sizes.", "Estimate events per thousand receipts for a regular and a promotional week. Compare with observed usage."], "chatgptforce": ["Un buen primer caso es preparar una reunión con el resumen de oportunidades abiertas. La actualización de importes o etapas requiere reglas adicionales de revisión.", "Prepara una demo con cuentas ficticias. Contrasta la respuesta con el CRM y anota qué datos faltan para recomendar la siguiente acción.", "A useful first case is a meeting brief covering open opportunities. Updating amounts or stages requires additional review rules.", "Prepare a demo with synthetic accounts. Compare with CRM and note the information needed to recommend a next step."], "loyalty-dec": ["Imagina un reto de tres compras al que un socio se apunta el domingo. Una ventana individual y una fecha de cierre común pueden dar resultados distintos para el mismo conjunto de tickets.", "Simula altas al principio y al final del reto, con una devolución y un ticket tardío. Compara los premios esperados con los registros de PromotionPartyUsage.", "Consider a three-purchase challenge joined on Sunday. A rolling member window and a fixed end date can produce different results for identical receipts.", "Simulate early and late enrollment, a return and a delayed receipt. Compare expected rewards with PromotionPartyUsage records."], "mcn-dec-claude": ["La licencia del asistente es una dependencia de la propuesta. Antes de calcular tiempos, identifica quién preparará el briefing y qué datos de cliente necesita consultar.", "Ensaya un briefing de campaña con información ficticia. Comprueba si el perfil autorizado puede completarlo y registra los pasos manuales.", "Assistant licensing is a proposal dependency. Before estimating effort, identify who prepares the brief and which customer data they need.", "Test a campaign brief using synthetic data. Check whether an authorized user can complete it and record manual steps."], "mcn-dec-buyer": ["Una reunión reservada y una oportunidad aceptada son señales diferentes. Medir ambas ayuda a detectar si el agente genera actividad que el equipo comercial considera útil.", "Sigue una cohorte desde la primera conversación hasta la oportunidad. Calcula la proporción de reuniones aceptadas y revisa los descartes con ventas.", "Booked meetings and accepted opportunities are different signals. Measure both to assess value for sales.", "Track a cohort from first conversation to opportunity. Calculate meeting acceptance and review rejected leads with sales."], "mcn-dec-content": ["Cuantas más variantes se generen, más importante es comprobar los casos sin datos. Un precio, idioma o beneficio incorrecto puede invalidar toda la pieza.", "Prepara una matriz con dos idiomas y tres perfiles, incluido uno sin preferencias. Revisa el contenido alternativo y el renderizado en Outlook y móvil.", "More variants make missing-data cases critical. Incorrect pricing, language or rewards can invalidate a message.", "Build a matrix of two languages and three profiles including one without preferences. Review fallback content and rendering in Outlook and mobile."], "mcn-dec-withdrawn": ["La retirada afecta a dos supuestos de proyecto. Si una propuesta depende de sincronizar objetos desde sandbox o de calcular intención reciente con el nuevo scoring, hay que revisar las fechas comprometidas. La retirada de la nota por sí sola tampoco demuestra que se haya desactivado una función que ya usabas.", "Localiza ambas dependencias en el backlog. Para cada una, registra el proceso actual, una alternativa probada y la evidencia que permitirá reabrir la decisión. Confirma la disponibilidad en la organización antes de fijar la demo.", "Two project assumptions are affected. Review commitments based on sandbox object sync or recent-intent scoring. A withdrawn release note alone does not establish that an existing capability was switched off.", "Locate both dependencies in the backlog. Record the current process, a tested fallback and the evidence required to revisit each decision. Check org availability before scheduling a demo."], "spring27-preview": ["En una automatización disparada por fichero, las ejecuciones en curso y los archivos en cola pueden necesitar tratamientos distintos durante una ventana de mantenimiento. La preview sirve para preparar la prueba.", "En un entorno de prueba, registra un archivo en curso y dos pendientes. Comprueba qué sucede al desactivar y reactivar, y concilia los identificadores procesados para detectar pérdidas o duplicados.", "Running jobs and queued files may need different treatment during maintenance. Use the preview to plan a test.", "In a test environment, track one running file and two pending files. Disable and reactivate, then reconcile processed IDs to detect losses and duplicates."]};
+const icons={bookmark:'M6 4h12v17l-6-4-6 4z',read:'M3 12l6 6L21 6',task:'M9 3h6M10 3v7L4 20h16l-6-10V3M8 15h8',ask:'M3 4h18v13H9l-6 4z',search:'M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',close:'M5 5l14 14M19 5L5 19'}
+function ico(k){return '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'}
+function nav(){
+let links=pages.map(([v,i,s,e],idx)=>'<button class="'+(view===v?'active':'')+'" onclick="go(\''+v+'\')">'+T(['Semana','Nubes','Archivo','Newsletter','Favoritos','Investigación','Fuentes'][idx],['Week','Clouds','Archive','Newsletter','Saved','Research','Sources'][idx])+'</button>').join('');
+$('nav').innerHTML=links; $('search').placeholder=T('Buscar en el archivo','Search the archive');$('es').classList.toggle('active',state.lang==='es');$('en').classList.toggle('active',state.lang==='en');document.documentElement.lang=state.lang
+}
+function hero(k,t,s){return '<div class="hero"><div><h1>'+t+'</h1><p>'+s+'</p></div></div>'}
+function flag(a){return '<div class="by"><b>'+E(a.cloud)+'</b><span>'+E(kindLabel(a.kind))+'</span><span>'+E(dformat(a.date))+'</span></div>'}
+function toolsFor(a){return '<div class="tools">'+[['saved','bookmark',T('Guardar','Save'),T('Guardado','Saved')],['read','read',T('Marcar leído','Mark read'),T('Leído','Read')],['tasks','task',T('Investigar','Research'),T('En investigación','Researching')]].map(([k,ic,t,u])=>{let on=state[k].includes(a.id);return '<button class="tool '+(on?'on':'')+'" aria-pressed="'+on+'" title="'+(on?u:t)+'" onclick="toggle(\''+k+'\',\''+a.id+'\')">'+ico(ic)+'<span>'+(on?u:t)+'</span></button>'}).join('')+'</div>'}
+function card(a,i){let lead=view==='weekly'&&i===0;return '<article class="story '+(lead?'lead':'')+'"><div class="copy">'+flag(a)+'<h2><button onclick="openStory(\''+a.id+'\')">'+E(val(a,'title'))+'</button></h2><p>'+E(val(a,'summary'))+'</p><div class="foot"><button class="open" onclick="openStory(\''+a.id+'\')">'+T('Leer análisis','Read analysis')+'</button><button class="ask" onclick="openStory(\''+a.id+'\',true)">'+ico('ask')+T('Preguntar','Ask')+'</button>'+toolsFor(a)+'</div></div>'+(lead?'<div class="sky"><canvas id="art" width="960" height="840"></canvas></div>':'')+'</article>'}
+function paint(){let el=$('art');if(!el)return;let c=el.getContext('2d');let g=c.createLinearGradient(0,0,0,840);g.addColorStop(0,'#2747bf');g.addColorStop(1,'#93defe');c.fillStyle=g;c.fillRect(0,0,960,840);
+function disc(x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+disc(655,257,142,'#ffb467');for(let i=0;i<4;i++){c.beginPath();c.ellipse(655,257,225+i*69,225+i*69,0,0,Math.PI*2);c.strokeStyle='#ffffff40';c.lineWidth=1.6;c.stroke()}
+function bank(y,col,pts){c.fillStyle=col;c.beginPath();c.moveTo(-2,845);c.lineTo(-2,y);for(let p of pts)c.bezierCurveTo(...p);c.lineTo(965,845);c.fill()}
+bank(326,'#d7f0ff',[[85,310,175,330,218,429],[252,371,383,371,411,496],[481,421,558,470,591,535],[595,400,698,335,803,361],[811,268,900,237,965,238]]);
+bank(455,'#fff',[[119,427,217,516,225,607],[316,511,482,551,506,657],[536,525,650,484,742,509],[751,411,869,382,966,425]]);
+bank(680,'#8acfff',[[100,553,246,609,274,725],[339,670,426,690,485,765],[576,699,693,737,715,781],[730,650,835,584,969,617]]);
+bank(705,'#3059c9',[[144,687,230,791,268,820],[410,776,468,806,510,845],[670,854,732,745,819,770],[879,699,945,735,967,737]]);
+c.translate(390,345);c.rotate(-.43);for(let [points,color] of [[[-181,-72,200,-50,-67,17],'#ffffff'],[[-67,17,200,-50,-68,112],'#a0c4ff'],[[-68,112,-8,40,200,-50],'#163792'],[[-36,18,200,-50,17,145],'#f4fcff']]){c.beginPath();for(let i=0;i<6;i+=2)c.lineTo(points[i],points[i+1]);c.fillStyle=color;c.fill()}
+}
+function weekly(){let a=weekSet(),n=a.filter(x=>state.read.includes(x.id)).length;return '<div class="issue"><h1>'+T('Radar semanal','Weekly briefing')+'</h1><div>'+dformat(data.lastEdition)+'<br>'+n+' / '+a.length+' '+T('leídas','read')+'</div></div><div class="toolbar">'+filters()+'<span>'+a.reduce((s,x)=>s+x.minutes,0)+' min '+T('con fuentes','incl. sources')+'</span></div>'+ (data.editionNote?'<details class="coverage"><summary>'+T(data.lastEdition==='2026-12-28'?'Selección de diciembre · cobertura parcial':'Cobertura de la edición',data.lastEdition==='2026-12-28'?'December selection · partial coverage':'Edition coverage')+'</summary>'+E(state.lang==='en'&&data.lastEdition==='2026-12-28'?'Includes earlier December updates and Spring ’27 preview. Coverage of December 21–27 is partial.':data.editionNote)+'</details>':'')+cards(a)}
+let current;
+function openStory(id,ask=false){current=data.articles.find(x=>x.id===id);let a=current,dlg=$('reader'),d=extra[id],en=state.lang==='en';let status=en?({'Anuncio':'Announcement','GA parcial':'Partial GA','Nota incorporada':'Release note added','Actualización de nota':'Updated note','Retirada de nota':'Withdrawn note'}[a.status]||a.status):a.status;
+dlg.innerHTML='<header><button class="btn" onclick="this.closest(\'dialog\').close()">'+ico('close')+T('Cerrar','Close')+'</button><a target="_blank" rel="noopener noreferrer" href="'+E(a.url)+'">'+T('Fuente original','Original source')+'</a></header><section>'+flag(a)+'<h1>'+E(val(a,'title'))+'</h1><div class="subtle">'+E(status)+' / '+priority(a.priority)+' / '+a.minutes+' min</div><p>'+E(val(a,'summary'))+'</p>'+[[T('Qué implica','What it means'),val(a,'impact')||d?.[en?2:0]],[T('Aplicación comercial','Business application'),val(a,'use')],[T('Qué investigar','What to research'),val(a,'research')],[T('Prueba propuesta','Suggested test'),val(a,'test')||d?.[en?3:1]]].filter(r=>r[1]).map(([t,s])=>'<h3>'+t+'</h3><p>'+E(s)+'</p>').join('')+'<div class="question"><label for="q">'+T('Pregunta sobre esta noticia','Ask about this story')+'</label><textarea id="q" rows="3" placeholder="'+T('¿Cómo lo aplicaría a un cliente de retail?','How could I apply this in retail?')+'"></textarea><p>'+T('Copia la consulta con la noticia y su fuente. Pégala en ChatGPT para continuar allí.','Copy the question with the story and its source. Paste it into ChatGPT to continue there.')+'</p><button class="btn primary" onclick="copyQ()">'+T('Copiar consulta','Copy question')+'</button> <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">'+T('Abrir ChatGPT','Open ChatGPT')+'</a><div id="feedback" role="status"></div><textarea id="manual" hidden readonly rows="6"></textarea></div></section>';dlg.showModal();dlg.scrollTop=0;if(ask)$('q').focus()}
+async function copyQ(){let q=$('q').value.trim(),a=current;if(!q){$('q').focus();$('feedback').textContent=T('Escribe tu pregunta.','Enter your question.');return}let s=[q,a.cloud,val(a,'title'),a.date,a.status,val(a,'summary'),a.url,T('Comprueba la fuente y la disponibilidad actual. Separa hechos y recomendaciones.','Check the source and current availability. Separate facts and recommendations.')].join('\n');try{await navigator.clipboard.writeText(s);$('feedback').textContent=T('Consulta copiada.','Question copied.')}catch{$('manual').hidden=false;$('manual').value=s;$('manual').select();$('feedback').textContent=T('Copia el texto seleccionado.','Copy the selected text.')}}
+
+function render(){nav();let html=view==='weekly'?weekly():view==='history'?history():view==='clouds'?cloudView():view==='newsletter'?newsletter():view==='tasks'?tasks():view==='sources'?sources():hero(T('MI ESPACIO','MY SPACE'),T('Favoritos','Bookmarks'),T('Tu selección de novedades guardadas.','Your saved updates.'))+filters()+cards(data.articles.filter(a=>state.saved.includes(a.id)));if(query&&['newsletter','tasks','sources'].includes(view)){html=hero(T('BÚSQUEDA','SEARCH'),T('Resultados de búsqueda','Search results'),E(query))+filters()+cards(data.articles)}$('main').innerHTML=html;paint()}
+$('search').addEventListener('input',e=>{query=e.target.value;if(query&&['weekly','history','saved'].includes(view)){view='clouds';cloud='';kind=''}render()});
+(async()=>{try{data=SEED;try{const d=localStorage.getItem('simon-says-editorial-v1'),s=localStorage.getItem('simon-says-state-v1');if(d&&valid(JSON.parse(d)))data=JSON.parse(d);if(s)state={...state,...JSON.parse(s)}}catch(e){}state.notes??={};await loadIssues();render()}catch(e){$('main').innerHTML='<div class="error">No se pudo cargar el portal. Recarga la página para volver a intentarlo.</div>'}})();
+</script></body></html>

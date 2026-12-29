@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% assign found = false %}{% for file in site.static_files %}{% if file.name contains 'salesforce-radar-' and file.extname == '.json' %}{% if found %},{% endif %}{{ file.name | jsonify }}{% assign found = true %}{% endif %}{% endfor %}]
